@@ -1,0 +1,48 @@
+{
+  "Centralized (No Privacy)": {
+    "model_name": "Centralized (No Privacy)",
+    "accuracy": 0.736,
+    "auc": 0.7813493823249921,
+    "f1": 0.6012084592145015,
+    "precision": 0.7184115523465704,
+    "recall": 0.5168831168831168
+  },
+  "Federated (No DP)": {
+    "model_name": "Federated (No DP)",
+    "accuracy": 0.746,
+    "auc": 0.8024495829373879,
+    "f1": 0.6264705882352941,
+    "precision": 0.7220338983050848,
+    "recall": 0.5532467532467532
+  },
+  "Federated + DP (\u03b5=1.0)": {
+    "model_name": "Federated + DP",
+    "accuracy": 0.672,
+    "auc": 0.7408320135149403,
+    "f1": 0.47770700636942676,
+    "precision": 0.6172839506172839,
+    "recall": 0.38961038961038963
+  },
+  "Local-Only (Average)": {
+    "model_name": "Local-Only (Average)",
+    "accuracy": 0.6594,
+    "auc": 0.7003893992186675,
+    "f1": 0.5409979336810125,
+    "precision": 0.5973322490784893,
+    "recall": 0.5444155844155845
+  },
+  "privacy_metrics": {
+    "dcr_min": 0.670883543821264,
+    "dcr_mean": 1.7960501557639035,
+    "dcr_median": 1.761071166718053,
+    "dcr_5th_percentile": 1.215795010759093,
+    "train_loss": 2.962393283843994,
+    "test_loss": 2.1538002490997314,
+    "loss_gap": -0.8085930347442627,
+    "mia_tpr": 0.476,
+    "mia_fpr": 0.524,
+    "mia_advantage": -0.04800000000000004,
+    "attr_inference_age": 0.28102653551755347,
+    "attr_inference_glucose": 0.23702145259031485
+  }
+}

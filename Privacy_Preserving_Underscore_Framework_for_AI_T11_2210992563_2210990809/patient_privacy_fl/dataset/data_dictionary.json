@@ -1,0 +1,97 @@
+{
+  "dataset_name": "Synthetic Patient Data for Privacy-Preserving FL",
+  "total_records": 5000,
+  "num_features": 10,
+  "target_variable": "readmission",
+  "data_source": "Synthetically generated (no real PHI)",
+  "features": [
+    {
+      "name": "patient_id",
+      "type": "string",
+      "description": "Unique patient identifier",
+      "range": "PAT-00000 to PAT-04999"
+    },
+    {
+      "name": "age",
+      "type": "float",
+      "description": "Patient age in years",
+      "range": "18-100",
+      "unit": "years"
+    },
+    {
+      "name": "bmi",
+      "type": "float",
+      "description": "Body Mass Index",
+      "range": "15-55",
+      "unit": "kg/m^2"
+    },
+    {
+      "name": "systolic_bp",
+      "type": "float",
+      "description": "Systolic blood pressure",
+      "range": "80-220",
+      "unit": "mmHg"
+    },
+    {
+      "name": "diastolic_bp",
+      "type": "float",
+      "description": "Diastolic blood pressure",
+      "range": "50-140",
+      "unit": "mmHg"
+    },
+    {
+      "name": "heart_rate",
+      "type": "float",
+      "description": "Heart rate",
+      "range": "40-150",
+      "unit": "bpm"
+    },
+    {
+      "name": "glucose",
+      "type": "float",
+      "description": "Blood glucose level",
+      "range": "50-400",
+      "unit": "mg/dL"
+    },
+    {
+      "name": "cholesterol",
+      "type": "float",
+      "description": "Cholesterol level",
+      "range": "100-400",
+      "unit": "mg/dL"
+    },
+    {
+      "name": "hemoglobin",
+      "type": "float",
+      "description": "Hemoglobin level",
+      "range": "6-20",
+      "unit": "g/dL"
+    },
+    {
+      "name": "creatinine",
+      "type": "float",
+      "description": "Creatinine level",
+      "range": "0.3-10",
+      "unit": "mg/dL"
+    },
+    {
+      "name": "num_prev_admissions",
+      "type": "int",
+      "description": "Previous hospital admissions",
+      "range": "0-15"
+    },
+    {
+      "name": "readmission",
+      "type": "int",
+      "description": "Target: 0=Low Risk, 1=High Risk",
+      "range": "0 or 1"
+    }
+  ],
+  "database_tables": {
+    "patients": "Full synthetic patient dataset (5000 records)",
+    "hospitals": "Simulated hospital metadata (5 hospitals)",
+    "hospital_patients": "Patient data partitioned by hospital (non-IID)",
+    "experiment_results": "ML model performance comparison",
+    "privacy_metrics": "Privacy evaluation metrics"
+  }
+}

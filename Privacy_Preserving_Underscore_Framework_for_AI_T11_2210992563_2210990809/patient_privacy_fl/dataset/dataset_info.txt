@@ -1,0 +1,111 @@
+================================================================================
+  DATASET DOCUMENTATION
+  Patient Privacy-Preserving ML with Synthetic Data & Federated Learning
+================================================================================
+
+1. OVERVIEW
+-----------
+  Dataset Type     : Synthetic (artificially generated, no real patient data)
+  Total Records    : 5,000 patients
+  Features         : 10 clinical features + 1 binary target
+  Target Variable  : readmission (0 = Low Risk, 1 = High Risk)
+  Positive Rate    : ~30%
+  Privacy          : 100% synthetic - no Protected Health Information (PHI)
+
+2. FILES INCLUDED
+-----------------
+  dataset/
+  |-- full_synthetic_patients.csv      5,000 patients (complete dataset, ~886 KB)
+  |-- sample_synthetic_data.csv        1,000 patients (random sample, ~177 KB)
+  |-- patient_privacy_fl.db            SQLite database with 5 tables (~500 KB)
+  |-- data_dictionary.json             Machine-readable schema
+  |-- dataset_info.txt                 This file
+  |-- hospital_splits/
+      |-- hospital_0_data.csv          Hospital 0 (City General)
+      |-- hospital_1_data.csv          Hospital 1 (Suburban Medical)
+      |-- hospital_2_data.csv          Hospital 2 (Regional Health)
+      |-- hospital_3_data.csv          Hospital 3 (University Teaching)
+      |-- hospital_4_data.csv          Hospital 4 (Community Care)
+
+3. FEATURE DESCRIPTIONS
+-----------------------
+  Feature                   Type      Unit       Range         Distribution
+  -------------------------------------------------------------------------
+  patient_id                string    N/A        PAT-XXXXX     Unique ID
+  age                       float     years      18 - 100      Normal(55, 18)
+  bmi                       float     kg/m^2     15 - 55       Normal(27, 6)
+  systolic_bp               float     mmHg       80 - 220      Normal(130, 20)
+  diastolic_bp              float     mmHg       50 - 140      Normal(80, 12)
+  heart_rate                float     bpm        40 - 150      Normal(75, 12)
+  glucose                   float     mg/dL      50 - 400      LogNormal(0.35, 100)
+  cholesterol               float     mg/dL      100 - 400     Normal(200, 40)
+  hemoglobin                float     g/dL       6 - 20        Normal(13.5, 2)
+  creatinine                float     mg/dL      0.3 - 10      LogNormal(0.4, 1.0)
+  num_prev_admissions       int       count      0 - 15        Poisson(1.5)
+  readmission (TARGET)      int       binary     0 or 1        ~30% positive
+
+4. DATABASE TABLES (SQLite: patient_privacy_fl.db)
+--------------------------------------------------
+  Table                  Records    Description
+  ----------------------------------------------------------------
+  patients               5,000      Full synthetic patient dataset
+  hospitals              5          Simulated hospital metadata (name, location)
+  hospital_patients      5,000      Patients partitioned across hospitals (non-IID)
+  experiment_results     4          ML model performance results
+  privacy_metrics        12         Privacy evaluation metrics with descriptions
+
+5. HOSPITAL SPLITS (Non-IID)
+-----------------------------
+  Data is split across 5 simulated hospitals with NON-IID distribution.
+  Each hospital serves a different age demographic:
+  - Hospital 0: Youngest patients (age ~20-40)
+  - Hospital 1: Young-middle patients (age ~30-50)
+  - Hospital 2: Middle-aged patients (age ~45-60)
+  - Hospital 3: Older patients (age ~55-75)
+  - Hospital 4: Oldest patients (age ~65-100)
+  This mimics real-world heterogeneity where different hospitals serve
+  different populations.
+
+6. HOW TO LOAD THE DATA
+------------------------
+  Python (CSV):
+      import pandas as pd
+      df = pd.read_csv("dataset/full_synthetic_patients.csv")
+      print(df.shape)    # (5000, 12)
+      print(df.head())
+
+  Python (SQLite):
+      import sqlite3
+      import pandas as pd
+      conn = sqlite3.connect("dataset/patient_privacy_fl.db")
+      df = pd.read_sql("SELECT * FROM patients", conn)
+      hospitals = pd.read_sql("SELECT * FROM hospitals", conn)
+      results = pd.read_sql("SELECT * FROM experiment_results", conn)
+      conn.close()
+
+  SQL Queries (inside SQLite):
+      -- All high-risk patients
+      SELECT * FROM patients WHERE readmission = 1;
+
+      -- Patients per hospital with readmission rate
+      SELECT hospital_id, COUNT(*) as n_patients, 
+             AVG(readmission) as readmission_rate 
+      FROM hospital_patients 
+      GROUP BY hospital_id;
+
+      -- Model performance comparison
+      SELECT * FROM experiment_results ORDER BY accuracy DESC;
+
+      -- Privacy metrics
+      SELECT * FROM privacy_metrics;
+
+7. IMPORTANT NOTES
+------------------
+  - This dataset is 100% SYNTHETIC. No real patient data was used.
+  - All features are generated from parametric statistical distributions.
+  - The readmission labels are generated via a logistic model.
+  - Hospital splits are deliberately non-IID to simulate real-world FL.
+  - Safe for educational use, demonstrations, and research papers.
+  - No IRB approval needed (no human subjects involved).
+
+================================================================================
