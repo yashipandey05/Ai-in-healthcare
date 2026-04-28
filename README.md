@@ -1,133 +1,173 @@
-# Privacy-Preserving Framework for AI — Team 11
+# Patient Privacy-Preserving ML Using Synthetic Data & Federated Learning
 
-A privacy-preserving machine learning framework for healthcare that combines **Synthetic Data Generation**, **Federated Learning**, and **Differential Privacy** to train models on patient data without compromising privacy.
+## Team Details
+| Field            | Details                          |
+|------------------|----------------------------------|
+| Team Number      | 11                               |
+| Member 1         | Yashi Pandey— Roll No:2210992563 |
+| Member 2         | Savya Sharma— Roll No:2210990809 |
+| Supervisor       | Dr. S.B. Goyal                   |
+| Department       | Btech CSE                        |
+| University       | Chitkara University Punjab       |
+| Submission Date  | March 2026                       |
+| Project Title    | Patient Privacy-Preserving ML    |
+|                  | Using Synthetic Data & Federated |               
+|                  | Learning                         |
+| Type             | Research Paper                   |
+| Current Status   | Accepted/Submitted               |
 
-## Problem Statement
 
-Predict whether a patient is at high risk for hospital readmission using synthetic clinical features (age, BMI, blood pressure, glucose, etc.) — all while ensuring no real patient data is exposed.
+---
 
-## Key Features
+## Software / Platform Used
+| Component          | Details                    |
+|--------------------|----------------------------|
+| Operating System   | Windows 10/11 (or Linux)   |
+| IDE                | VS Code / PyCharm          |
+| Language           | Python 3.10+               |
+| ML Framework       | PyTorch 2.0+               |
+| Data Processing    | NumPy, Pandas, SciPy       |
+| Visualization      | Matplotlib, Seaborn        |
+| ML Utilities       | scikit-learn               |
+| Version Control    | Git                        |
 
-- Synthetic patient data generation (no real PHI used)
-- Federated Learning across simulated hospital nodes (FedAvg)
-- Differential Privacy with configurable epsilon budget
-- Comparison of centralized, local-only, federated, and federated+DP models
-- Evaluation on accuracy, AUC, and privacy metrics
+---
 
-## Project Structure
+## Programming Language
+Python 3.10+ (tested on Python 3.11)
 
-```
-pro/
-├── README.md
-├── Team_11_Source_Code.zip
-├── Team_11_Research_Paper.docx
-├── Team_11_Project_Report.docx
-│
-└── Privacy_Preserving_Underscore_Framework_for_AI_T11_.../
-    ├── Demo_Video.mp4
-    ├── Updated Research Paper - Abstract.pdf
-    │
-    └── patient_privacy_fl/          # Main source code
-        ├── main.py                  # Entry point — run all experiments
-        ├── config.py                # Global configuration & hyperparameters
-        ├── requirements.txt         # Python dependencies
-        ├── run.sh / run.bat         # Quick-run scripts (Linux/Windows)
-        ├── demo_notebook.ipynb      # Interactive Jupyter demo
-        │
-        ├── data/
-        │   └── synthetic_generator.py   # Generates synthetic patient records
-        │
-        ├── models/
-        │   ├── local_model.py           # PyTorch local hospital model
-        │   └── federated_server.py      # Federated aggregation server
-        │
-        ├── privacy/
-        │   ├── differential_privacy.py  # DP noise mechanisms
-        │   └── privacy_metrics.py       # Privacy evaluation metrics
-        │
-        ├── training/
-        │   ├── local_trainer.py         # Per-node training logic
-        │   └── federated_trainer.py     # Federated training orchestrator
-        │
-        ├── evaluation/
-        │   └── evaluator.py             # Model evaluation & comparison
-        │
-        ├── utils/
-        │   └── helpers.py               # Utility functions
-        │
-        ├── dataset/                     # Generated data & DB
-        │   ├── full_synthetic_patients.csv
-        │   ├── sample_synthetic_data.csv
-        │   ├── patient_privacy_fl.db
-        │   ├── data_dictionary.json
-        │   └── hospital_splits/         # Per-hospital data partitions
-        │
-        ├── results/                     # Experiment outputs & plots
-        ├── screenshots/                 # Result screenshots
-        └── docs/
-            ├── INSTALLATION_GUIDE.md
-            ├── USER_MANUAL.md
-            └── Project_Report.md
-```
+---
 
-## Tech Stack
+## Steps to Run the Code
 
-- Python 3.10+
-- PyTorch
-- NumPy, Pandas, Scikit-learn
-- Matplotlib, Seaborn
-- SciPy, tqdm
+### Prerequisites
+1. Install **Python 3.10 or higher** from https://www.python.org/downloads/
+2. Ensure `pip` is available (comes with Python installer)
 
-## Setup & Run
-
+### Installation
 ```bash
-cd Privacy_Preserving_Underscore_Framework_for_AI_T11_2210992563_2210990809/patient_privacy_fl
+# Step 1: Navigate to the project folder
+cd patient_privacy_fl
 
-# Install dependencies
+# Step 2: (Optional) Create a virtual environment
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # macOS/Linux
+
+# Step 3: Install dependencies
 pip install -r requirements.txt
+```
 
-# Run experiments
+### Running the Experiment
+```bash
+# Run the full experiment pipeline (takes ~3-5 minutes)
 python main.py
 ```
 
-Or use the provided scripts:
+### Running the Interactive Notebook
 ```bash
-# Linux/macOS
-./run.sh
+# Launch the Jupyter Notebook for step-by-step walkthrough
+jupyter notebook demo_notebook.ipynb
+```
 
-# Windows
+### Running via Batch Script (Windows)
+```bash
 run.bat
 ```
 
-## Configuration
+---
 
-All hyperparameters are in `config.py`:
+## Required Libraries / Tools
 
-| Parameter | Default | Description |
-|---|---|---|
-| NUM_PATIENTS | 5000 | Total synthetic patients |
-| NUM_HOSPITALS | 5 | Simulated hospital nodes |
-| NUM_ROUNDS | 30 | Federated communication rounds |
-| DP_EPSILON | 1.0 | Privacy budget (lower = more private) |
-| NON_IID | True | Non-IID data partitioning |
+All dependencies are listed in `requirements.txt`:
 
-## Results
+| Library        | Version  | Purpose                                   |
+|----------------|----------|-------------------------------------------|
+| torch          | >= 2.0.0 | Deep learning framework (model training)  |
+| numpy          | >= 1.24  | Numerical computing                       |
+| pandas         | >= 2.0   | Data manipulation and analysis            |
+| scikit-learn   | >= 1.3   | ML utilities, metrics, preprocessing      |
+| matplotlib     | >= 3.7   | Plotting and visualization                |
+| seaborn        | >= 0.12  | Statistical visualization                 |
+| scipy          | >= 1.10  | Scientific computing, distributions       |
+| tqdm           | >= 4.65  | Progress bars                             |
 
-The framework compares four training approaches:
-1. **Centralized** — trained on all data (upper bound, privacy-violating)
-2. **Local-Only** — each hospital trains independently
-3. **Federated** — collaborative training without data sharing
-4. **Federated + DP** — federated learning with differential privacy guarantees
+---
 
-Output plots and metrics are saved to `results/`.
+## Username / Password
+**Not applicable** — This project does not require any login, database credentials, or API keys.
 
-## References
+---
 
-- McMahan et al., "Communication-Efficient Learning of Deep Networks from Decentralized Data" (2017)
-- Abadi et al., "Deep Learning with Differential Privacy" (2016)
-- Rieke et al., "The Future of Digital Health with Federated Learning" (2020)
+## Input and Expected Output
 
-## Team
+### Input
+- **No external input files required.** The project generates its own synthetic patient data at runtime.
+- Configurable parameters are in `config.py` (number of patients, hospitals, privacy budget, etc.)
 
-- Yashi Pandey — Chitkara University Institute of Engineering & Technology, Rajpura, Punjab
-- Savya Sharma — Chitkara University Institute of Engineering & Technology, Rajpura, Punjab
+### Expected Output
+After running `python main.py`, the following outputs are generated:
+
+| Output File                          | Description                                   |
+|--------------------------------------|-----------------------------------------------|
+| `results/experiment_results.json`    | All numerical metrics in JSON format          |
+| `results/training_comparison.png`    | Accuracy/AUC/Loss curves for all approaches   |
+| `results/privacy_utility_tradeoff.png` | Privacy budget vs model performance plot     |
+| `results/data_distribution.png`      | Hospital data distribution visualization      |
+
+### Expected Console Output (Summary)
+```
+Model                          Accuracy    AUC        F1
+──────────────────────────────────────────────────────────
+Centralized (No Privacy)        0.7360    0.7813    0.6012
+Federated (No DP)               0.7450    0.8027    0.6256
+Federated + DP (epsilon=1.0)    0.6720    0.7408    0.4777
+Local-Only (Average)            0.6600    0.7006    0.5418
+```
+
+---
+
+## Project Structure
+```
+patient_privacy_fl/
+├── README_SUBMISSION.md         # This file (submission README)
+├── README.md                    # Technical README
+├── requirements.txt             # Python dependencies
+├── config.py                    # All hyperparameters & configuration
+├── main.py                      # Main entry point — run full experiment
+├── run.bat                      # One-click Windows run script
+├── demo_notebook.ipynb          # Interactive Jupyter Notebook demo
+│
+├── data/
+│   └── synthetic_generator.py   # Synthetic patient data generation
+├── models/
+│   ├── local_model.py           # Neural network model (PyTorch)
+│   └── federated_server.py      # Federated averaging server
+├── privacy/
+│   ├── differential_privacy.py  # DP-SGD & Gaussian mechanism
+│   └── privacy_metrics.py       # Privacy evaluation metrics
+├── training/
+│   ├── local_trainer.py         # Per-hospital training logic
+│   └── federated_trainer.py     # Federated learning orchestrator
+├── evaluation/
+│   └── evaluator.py             # Evaluation, plots, comparison
+├── utils/
+│   └── helpers.py               # Preprocessing & utility functions
+│
+├── results/                     # Generated output (after running)
+│   ├── experiment_results.json
+│   ├── training_comparison.png
+│   ├── privacy_utility_tradeoff.png
+│   └── data_distribution.png
+│
+├── dataset/
+│   └── sample_synthetic_data.csv  # Pre-generated sample dataset
+│
+├── screenshots/                 # Output proof screenshots
+│   └── (generated after running screenshot script)
+│
+└── docs/
+    ├── INSTALLATION_GUIDE.md    # Detailed installation guide
+    ├── USER_MANUAL.md           # User manual
+    └── Project_Report.md        # Project report
+```
